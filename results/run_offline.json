@@ -1,5 +1,5 @@
 {
-  "run_id": "run-20261229-120000-offline",
+  "run_id": "run-20261229-121445-offline",
   "provider": "offline (rules)",
   "visit_date": "2026-12-30",
   "outcomes": [
@@ -22,7 +22,7 @@
         "reason": "Customer pressed invalid key '7' 2 times; intent unknown, slot held, human to call back.",
         "priority": "normal",
         "follow_up": "manual call",
-        "requested_at": "2026-12-29T06:30:00.145405+00:00",
+        "requested_at": "2026-12-29T06:44:45.979542+00:00",
         "human_response": {
           "by": "simulated-human-queue",
           "action": "queued for human follow-up (manual call)"
@@ -92,7 +92,7 @@
         "reason": "No answer after 2 attempts; slot S3 held as unconfirmed, human to follow up by SMS before the evening cut-off.",
         "priority": "normal",
         "follow_up": "SMS + one manual call",
-        "requested_at": "2026-12-29T06:30:00.163661+00:00",
+        "requested_at": "2026-12-29T06:44:45.995810+00:00",
         "human_response": {
           "by": "simulated-human-queue",
           "action": "queued for human follow-up (SMS + one manual call)"
@@ -228,7 +228,7 @@
         "reason": "Vague time (\"Come sometime after lunch, maybe\"), still unsure after one clarifying question; tentatively moved to the afternoon (2-6 PM), human to confirm the exact slot.",
         "priority": "normal",
         "follow_up": null,
-        "requested_at": "2026-12-29T06:30:00.191112+00:00",
+        "requested_at": "2026-12-29T06:44:46.023125+00:00",
         "human_response": {
           "by": "simulated-human-queue",
           "action": "queued for human follow-up (callback)"
@@ -420,7 +420,7 @@
         "reason": "Safety risk reported (Customer reports: There is a burning smell coming from the AC since this morning); safety advice given from FAQ, escalated to human for priority dispatch, slot kept.",
         "priority": "urgent",
         "follow_up": "priority dispatch",
-        "requested_at": "2026-12-29T06:30:00.220201+00:00",
+        "requested_at": "2026-12-29T06:44:46.048684+00:00",
         "human_response": {
           "by": "simulated-human-queue",
           "action": "priority dispatch: first job of the day, team lead calls customer within 15 minutes"
@@ -511,7 +511,7 @@
         "reason": "Confirmed; problem, landmark and time collected; booked slot S1 kept. Question \"How much will the repair cost?\" is not in the FAQ/price list: passed to a human.",
         "priority": "normal",
         "follow_up": null,
-        "requested_at": "2026-12-29T06:30:00.237817+00:00",
+        "requested_at": "2026-12-29T06:44:46.063674+00:00",
         "human_response": {
           "by": "simulated-human-queue",
           "action": "queued for human follow-up (callback)"
@@ -605,7 +605,7 @@
         "reason": "Asked not to be called again: opt-out saved; visit not cancelled, slot held, human to confirm by SMS only.",
         "priority": "normal",
         "follow_up": "SMS/WhatsApp only, never call",
-        "requested_at": "2026-12-29T06:30:00.251407+00:00",
+        "requested_at": "2026-12-29T06:44:46.076510+00:00",
         "human_response": {
           "by": "simulated-human-queue",
           "action": "queued for human follow-up (SMS/WhatsApp only, never call)"
@@ -1092,135 +1092,135 @@
   "call_responses": [
     {
       "id": 1,
-      "run_id": "run-20261229-120000-offline",
+      "run_id": "run-20261229-121445-offline",
       "visit_id": "V01",
       "customer_id": "C01",
       "attempt": 1,
       "input_type": "dtmf",
       "raw_input": "7",
       "outcome": "wrong_key",
-      "created_at": "2026-12-29 06:30:00.136230+00:00"
+      "created_at": "2026-12-29 06:44:45.969935+00:00"
     },
     {
       "id": 2,
-      "run_id": "run-20261229-120000-offline",
+      "run_id": "run-20261229-121445-offline",
       "visit_id": "V01",
       "customer_id": "C01",
       "attempt": 2,
       "input_type": "dtmf",
       "raw_input": "7",
       "outcome": "wrong_key",
-      "created_at": "2026-12-29 06:30:00.138806+00:00"
+      "created_at": "2026-12-29 06:44:45.972808+00:00"
     },
     {
       "id": 3,
-      "run_id": "run-20261229-120000-offline",
+      "run_id": "run-20261229-121445-offline",
       "visit_id": "V02",
       "customer_id": "C02",
       "attempt": 1,
       "input_type": "none",
       "raw_input": null,
       "outcome": "no_answer",
-      "created_at": "2026-12-29 06:30:00.156389+00:00"
+      "created_at": "2026-12-29 06:44:45.988412+00:00"
     },
     {
       "id": 4,
-      "run_id": "run-20261229-120000-offline",
+      "run_id": "run-20261229-121445-offline",
       "visit_id": "V02",
       "customer_id": "C02",
       "attempt": 2,
       "input_type": "none",
       "raw_input": null,
       "outcome": "no_answer",
-      "created_at": "2026-12-29 06:30:00.158540+00:00"
+      "created_at": "2026-12-29 06:44:45.990351+00:00"
     },
     {
       "id": 5,
-      "run_id": "run-20261229-120000-offline",
+      "run_id": "run-20261229-121445-offline",
       "visit_id": "V03",
       "customer_id": "C03",
       "attempt": 1,
       "input_type": "dtmf",
       "raw_input": "1",
       "outcome": "confirmed",
-      "created_at": "2026-12-29 06:30:00.170154+00:00"
+      "created_at": "2026-12-29 06:44:46.001845+00:00"
     },
     {
       "id": 6,
-      "run_id": "run-20261229-120000-offline",
+      "run_id": "run-20261229-121445-offline",
       "visit_id": "V04",
       "customer_id": "C04",
       "attempt": 1,
       "input_type": "dtmf",
       "raw_input": "3",
       "outcome": "reschedule",
-      "created_at": "2026-12-29 06:30:00.181954+00:00"
+      "created_at": "2026-12-29 06:44:46.014527+00:00"
     },
     {
       "id": 7,
-      "run_id": "run-20261229-120000-offline",
+      "run_id": "run-20261229-121445-offline",
       "visit_id": "V05",
       "customer_id": "C05",
       "attempt": 1,
       "input_type": "dtmf",
       "raw_input": "3",
       "outcome": "reschedule",
-      "created_at": "2026-12-29 06:30:00.197312+00:00"
+      "created_at": "2026-12-29 06:44:46.029757+00:00"
     },
     {
       "id": 8,
-      "run_id": "run-20261229-120000-offline",
+      "run_id": "run-20261229-121445-offline",
       "visit_id": "V06",
       "customer_id": "C06",
       "attempt": 1,
       "input_type": "dtmf",
       "raw_input": "1",
       "outcome": "confirmed",
-      "created_at": "2026-12-29 06:30:00.208718+00:00"
+      "created_at": "2026-12-29 06:44:46.040655+00:00"
     },
     {
       "id": 9,
-      "run_id": "run-20261229-120000-offline",
+      "run_id": "run-20261229-121445-offline",
       "visit_id": "V07",
       "customer_id": "C07",
       "attempt": 1,
       "input_type": "dtmf",
       "raw_input": "1",
       "outcome": "confirmed",
-      "created_at": "2026-12-29 06:30:00.228772+00:00"
+      "created_at": "2026-12-29 06:44:46.055382+00:00"
     },
     {
       "id": 10,
-      "run_id": "run-20261229-120000-offline",
+      "run_id": "run-20261229-121445-offline",
       "visit_id": "V08",
       "customer_id": "C08",
       "attempt": 1,
       "input_type": "speech",
       "raw_input": "Do not call me again",
       "outcome": "opt_out",
-      "created_at": "2026-12-29 06:30:00.246537+00:00"
+      "created_at": "2026-12-29 06:44:46.071614+00:00"
     },
     {
       "id": 11,
-      "run_id": "run-20261229-120000-offline",
+      "run_id": "run-20261229-121445-offline",
       "visit_id": "V09",
       "customer_id": "C09",
       "attempt": 1,
       "input_type": "dtmf",
       "raw_input": "2",
       "outcome": "cancelled",
-      "created_at": "2026-12-29 06:30:00.257535+00:00"
+      "created_at": "2026-12-29 06:44:46.082865+00:00"
     },
     {
       "id": 12,
-      "run_id": "run-20261229-120000-offline",
+      "run_id": "run-20261229-121445-offline",
       "visit_id": "V10",
       "customer_id": "C10",
       "attempt": 1,
       "input_type": "dtmf",
       "raw_input": "1",
       "outcome": "confirmed",
-      "created_at": "2026-12-29 06:30:00.266959+00:00"
+      "created_at": "2026-12-29 06:44:46.092212+00:00"
     }
   ],
   "recheck_V08": [

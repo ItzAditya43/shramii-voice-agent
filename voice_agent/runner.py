@@ -5,7 +5,7 @@ from datetime import datetime
 from typing import Callable
 
 from langgraph.types import Command
-from langsmith import traceable
+from langchain_core.runnables import RunnableLambda
 
 from .context import AgentContext
 from .graph import build_graph
@@ -33,13 +33,11 @@ def run_day(ctx: AgentContext, visit_ids: list[str], *, run_id: str | None = Non
             human: Callable[[dict], dict] = simulated_human, label: str = "day-run") -> dict:
     run_id = run_id or f"run-{datetime.now():%Y%m%d-%H%M%S}"
 
-    # One LangSmith trace per run: every graph invoke/resume nests under this parent run.
-    @traceable(name=label, run_type="chain", metadata={"run_id": run_id, "llm": provider_label(),
-                                                       "visits": visit_ids})
-    def _run() -> dict:
+    meta = {"run_id": run_id, "llm": provider_label(), "visits": visit_ids}
+
+    def _run(_: object) -> dict:
         graph = build_graph()
-        config = {"configurable": {"thread_id": run_id}, "recursion_limit": 400,
-                  "tags": [label, provider_label()], "metadata": {"run_id": run_id}}
+        config = {"configurable": {"thread_id": run_id}, "recursion_limit": 400}
         state = {"run_id": run_id, "visit_date": ctx.visit_date.isoformat(), "queue": list(visit_ids),
                  "outcomes": [], "build_schedule": build_schedule, "schedule": [], "decisions": []}
         result = graph.invoke(state, config, context=ctx)
@@ -53,4 +51,6 @@ def run_day(ctx: AgentContext, visit_ids: list[str], *, run_id: str | None = Non
         result["run_id"] = run_id
         return result
 
-    return _run()
+    # One LangSmith trace per run: the graph invokes and every resume nest under this parent run
+    # (a RunnableLambda parent passes its callbacks down through LangChain's run context).
+    return RunnableLambda(_run).invoke(None, {"run_name": label, "tags": [label, provider_label()], "metadata": meta})

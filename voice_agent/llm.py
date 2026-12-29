@@ -54,12 +54,12 @@ def chat_model() -> BaseChatModel | None:
         from langchain_groq import ChatGroq
         # reasoning_effort keeps gpt-oss answers short; max_retries handles Groq 429s inside the client too
         kwargs: dict[str, Any] = {"reasoning_effort": "low"} if "gpt-oss" in s.groq_model else {}
-        return ChatGroq(model=s.groq_model, temperature=0, timeout=30, max_retries=2, rate_limiter=limiter, **kwargs)
+        return ChatGroq(model=s.groq_model, temperature=0, timeout=30, max_retries=1, rate_limiter=limiter, **kwargs)
     if s.provider == "gemini":
         from langchain_google_genai import ChatGoogleGenerativeAI
         # Gemini 3.x models use fixed sampling, so temperature is only sent to older models.
         kwargs = {"temperature": 0} if s.gemini_model.startswith(("gemini-1", "gemini-2")) else {}
-        return ChatGoogleGenerativeAI(model=s.gemini_model, timeout=30, max_retries=2, rate_limiter=limiter,
+        return ChatGoogleGenerativeAI(model=s.gemini_model, timeout=30, max_retries=1, rate_limiter=limiter,
                                       **kwargs)
     if s.provider == "offline":
         return None
@@ -76,7 +76,8 @@ def structured_step(name: str, schema: type[BaseModel], prompt: ChatPromptTempla
     """Runnable taking a dict of prompt variables and returning a `schema` instance."""
 
     def _rules(inputs: dict) -> BaseModel:
-        err = inputs.pop("_llm_error", None)
+        err = inputs.get("_llm_error")
+        inputs = {k: v for k, v in inputs.items() if k != "_llm_error"}   # don't mutate the traced input
         if err is not None:
             log.warning("%s: LLM failed after retries (%s: %s); using the rule-based fallback",
                         name, type(err).__name__, str(err)[:200])
@@ -91,13 +92,16 @@ def structured_step(name: str, schema: type[BaseModel], prompt: ChatPromptTempla
     rules_runnable = RunnableLambda(_rules).with_config(run_name=f"{name}.rules")
     model = chat_model()
     if model is None:
-        return rules_runnable.with_config(run_name=name)
+        return RunnableLambda(lambda x: rules_runnable.invoke(x), name=name)
 
     # Groq's gpt-oss models are more reliable with native JSON-schema output than with tool calling.
     method = "json_schema" if settings().provider == "groq" and "gpt-oss" in settings().groq_model else None
     structured = model.with_structured_output(schema, method=method) if method else model.with_structured_output(schema)
     chain = (prompt | structured | RunnableLambda(_mark_llm)).with_retry(
-        retry_if_exception_type=(Exception,), wait_exponential_jitter=True, stop_after_attempt=3)
+        retry_if_exception_type=(Exception,), wait_exponential_jitter=True, stop_after_attempt=3,
+    ).with_config(run_name=f"{name}.llm")
     if settings().llm_fallback:
         chain = chain.with_fallbacks([rules_runnable], exception_key="_llm_error")
-    return chain.with_config(run_name=name)
+    # The outer lambda gives the step its name in LangSmith without renaming the children
+    # (so a trace shows `extract_details` > `extract_details.llm` (3 tries) > `extract_details.rules`).
+    return RunnableLambda(lambda x: chain.invoke(x), name=name)
