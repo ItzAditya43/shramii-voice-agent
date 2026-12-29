@@ -1,0 +1,1258 @@
+{
+  "run_id": "run-20261229-120053-groq",
+  "provider": "groq:openai/gpt-oss-120b",
+  "visit_date": "2026-12-30",
+  "outcomes": [
+    {
+      "visit_id": "V01",
+      "customer_name": "Ravi Kumar",
+      "call_outcome": "wrong_key",
+      "extracted": null,
+      "faq": null,
+      "decision": {
+        "action": "hold",
+        "tentative": true,
+        "needs_human": true,
+        "priority": "normal",
+        "follow_up": "manual call",
+        "reason": "Customer pressed invalid key '7' 2 times; intent unknown, slot held, human to call back."
+      },
+      "handoff": {
+        "required": true,
+        "reason": "Customer pressed invalid key '7' 2 times; intent unknown, slot held, human to call back.",
+        "priority": "normal",
+        "follow_up": "manual call",
+        "requested_at": "2026-12-29T06:30:53.708510+00:00",
+        "human_response": {
+          "by": "simulated-human-queue",
+          "action": "queued for human follow-up (manual call)"
+        }
+      },
+      "visit_status": "needs_human",
+      "transcript": [
+        {
+          "speaker": "system",
+          "text": "Dialling customer, attempt 1."
+        },
+        {
+          "speaker": "agent",
+          "text": "Hello Ravi Kumar, this is HomeFix Appliance Care calling about your refrigerator repair visit tomorrow, 11 AM-1 PM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "speaker": "customer",
+          "text": "7"
+        },
+        {
+          "speaker": "agent",
+          "text": "Sorry, 7 is not a valid option."
+        },
+        {
+          "speaker": "agent",
+          "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "speaker": "customer",
+          "text": "7"
+        },
+        {
+          "speaker": "agent",
+          "text": "Sorry, 7 is not a valid option."
+        },
+        {
+          "speaker": "agent",
+          "text": "I'm sorry we couldn't complete this. A member of our team will contact you today."
+        },
+        {
+          "speaker": "system",
+          "text": "Decision: hold - Customer pressed invalid key '7' 2 times; intent unknown, slot held, human to call back."
+        },
+        {
+          "speaker": "system",
+          "text": "Handed to human (normal): {'by': 'simulated-human-queue', 'action': 'queued for human follow-up (manual call)'}"
+        }
+      ],
+      "dial_attempts": 1
+    },
+    {
+      "visit_id": "V02",
+      "customer_name": "Anita Sharma",
+      "call_outcome": "no_answer",
+      "extracted": null,
+      "faq": null,
+      "decision": {
+        "action": "hold",
+        "tentative": true,
+        "needs_human": true,
+        "priority": "normal",
+        "follow_up": "SMS + one manual call",
+        "reason": "No answer after 2 attempts; slot S3 held as unconfirmed, human to follow up by SMS before the evening cut-off."
+      },
+      "handoff": {
+        "required": true,
+        "reason": "No answer after 2 attempts; slot S3 held as unconfirmed, human to follow up by SMS before the evening cut-off.",
+        "priority": "normal",
+        "follow_up": "SMS + one manual call",
+        "requested_at": "2026-12-29T06:30:53.722890+00:00",
+        "human_response": {
+          "by": "simulated-human-queue",
+          "action": "queued for human follow-up (SMS + one manual call)"
+        }
+      },
+      "visit_status": "needs_human",
+      "transcript": [
+        {
+          "speaker": "system",
+          "text": "Dialling customer, attempt 1."
+        },
+        {
+          "speaker": "system",
+          "text": "No answer."
+        },
+        {
+          "speaker": "system",
+          "text": "Dialling customer, attempt 2 (retry, would be ~30 min later in production)."
+        },
+        {
+          "speaker": "system",
+          "text": "No answer."
+        },
+        {
+          "speaker": "system",
+          "text": "Decision: hold - No answer after 2 attempts; slot S3 held as unconfirmed, human to follow up by SMS before the evening cut-off."
+        },
+        {
+          "speaker": "system",
+          "text": "Handed to human (normal): {'by': 'simulated-human-queue', 'action': 'queued for human follow-up (SMS + one manual call)'}"
+        }
+      ],
+      "dial_attempts": 2
+    },
+    {
+      "visit_id": "V03",
+      "customer_name": "Mohammed Irfan",
+      "call_outcome": "confirmed",
+      "extracted": {
+        "language": "en",
+        "appliance": "microwave",
+        "problem": null,
+        "landmark": null,
+        "preferred_slot": "unclear",
+        "slot_certainty": "none",
+        "available_tomorrow": false,
+        "urgent": false,
+        "urgent_reason": null,
+        "customer_question": null,
+        "opt_out": false
+      },
+      "faq": null,
+      "decision": {
+        "action": "release",
+        "tentative": false,
+        "needs_human": false,
+        "priority": "normal",
+        "follow_up": "rebook another day",
+        "reason": "Confirmed, then said they will not be home; slot released to avoid a wasted trip, customer to be rebooked for another day."
+      },
+      "handoff": {
+        "required": false
+      },
+      "visit_status": "released_rebook",
+      "transcript": [
+        {
+          "speaker": "system",
+          "text": "Dialling customer, attempt 1."
+        },
+        {
+          "speaker": "agent",
+          "text": "Hello Mohammed Irfan, this is HomeFix Appliance Care calling about your microwave repair visit tomorrow, 2-4 PM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "speaker": "customer",
+          "text": "1"
+        },
+        {
+          "speaker": "agent",
+          "text": "Thank you, your visit tomorrow is confirmed. I have three quick questions so the technician comes prepared."
+        },
+        {
+          "speaker": "agent",
+          "text": "What problem are you facing with the microwave?"
+        },
+        {
+          "speaker": "customer",
+          "text": "Actually, I will not be home"
+        },
+        {
+          "speaker": "agent",
+          "text": "No problem. I will release tomorrow's slot so the technician doesn't make a wasted trip. Our team will message you to pick another day."
+        },
+        {
+          "speaker": "agent",
+          "text": "Thank you, that's all. Have a good day."
+        },
+        {
+          "speaker": "system",
+          "text": "Decision: release - Confirmed, then said they will not be home; slot released to avoid a wasted trip, customer to be rebooked for another day."
+        }
+      ],
+      "dial_attempts": 1
+    },
+    {
+      "visit_id": "V04",
+      "customer_name": "Priya Nair",
+      "call_outcome": "reschedule",
+      "extracted": {
+        "language": "en",
+        "appliance": "washing_machine",
+        "problem": "not draining water",
+        "landmark": "Near Indiranagar metro station, opposite the petrol bunk",
+        "preferred_slot": "afternoon",
+        "slot_certainty": "tentative",
+        "available_tomorrow": true,
+        "urgent": false,
+        "urgent_reason": null,
+        "customer_question": null,
+        "opt_out": false
+      },
+      "faq": null,
+      "decision": {
+        "action": "move",
+        "target_window": "afternoon",
+        "tentative": true,
+        "needs_human": true,
+        "priority": "normal",
+        "reason": "Vague time (\"Come sometime after lunch, maybe\"), still unsure after one clarifying question; tentatively moved to the afternoon (2-6 PM), human to confirm the exact slot."
+      },
+      "handoff": {
+        "required": true,
+        "reason": "Vague time (\"Come sometime after lunch, maybe\"), still unsure after one clarifying question; tentatively moved to the afternoon (2-6 PM), human to confirm the exact slot.",
+        "priority": "normal",
+        "follow_up": null,
+        "requested_at": "2026-12-29T06:31:02.547108+00:00",
+        "human_response": {
+          "by": "simulated-human-queue",
+          "action": "queued for human follow-up (callback)"
+        }
+      },
+      "visit_status": "reschedule_requested",
+      "transcript": [
+        {
+          "speaker": "system",
+          "text": "Dialling customer, attempt 1."
+        },
+        {
+          "speaker": "agent",
+          "text": "Hello Priya Nair, this is HomeFix Appliance Care calling about your washing machine repair visit tomorrow, 11 AM-1 PM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "speaker": "customer",
+          "text": "3"
+        },
+        {
+          "speaker": "agent",
+          "text": "Sure, let's find a better time. I have three quick questions."
+        },
+        {
+          "speaker": "agent",
+          "text": "What problem are you facing with the washing machine?"
+        },
+        {
+          "speaker": "customer",
+          "text": "The washing machine is not draining the water"
+        },
+        {
+          "speaker": "agent",
+          "text": "What is a landmark near your address, so the technician can find you easily?"
+        },
+        {
+          "speaker": "customer",
+          "text": "Near Indiranagar metro station, opposite the petrol bunk"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which time suits you tomorrow: 9-11 AM, 11 AM-1 PM, 2-4 PM or 4-6 PM?"
+        },
+        {
+          "speaker": "customer",
+          "text": "Come sometime after lunch, maybe"
+        },
+        {
+          "speaker": "agent",
+          "text": "Just to be sure: should the technician come at 2-4 PM or 4-6 PM?"
+        },
+        {
+          "speaker": "customer",
+          "text": "I am not sure yet, maybe"
+        },
+        {
+          "speaker": "agent",
+          "text": "I'll pencil you in for 2-4 PM for now, and our team will call to confirm the exact time."
+        },
+        {
+          "speaker": "agent",
+          "text": "Thank you, that's all. Have a good day."
+        },
+        {
+          "speaker": "system",
+          "text": "Decision: move - Vague time (\"Come sometime after lunch, maybe\"), still unsure after one clarifying question; tentatively moved to the afternoon (2-6 PM), human to confirm the exact slot."
+        },
+        {
+          "speaker": "system",
+          "text": "Handed to human (normal): {'by': 'simulated-human-queue', 'action': 'queued for human follow-up (callback)'}"
+        }
+      ],
+      "dial_attempts": 1
+    },
+    {
+      "visit_id": "V05",
+      "customer_name": "Kiran Gowda",
+      "call_outcome": "reschedule",
+      "extracted": {
+        "language": "hi",
+        "appliance": "AC",
+        "problem": "AC not cooling properly",
+        "landmark": "Sai Baba mandir ke saamने, 2nd cross",
+        "preferred_slot": "S1",
+        "slot_certainty": "firm",
+        "available_tomorrow": true,
+        "urgent": false,
+        "urgent_reason": null,
+        "customer_question": null,
+        "opt_out": false
+      },
+      "faq": null,
+      "decision": {
+        "action": "keep",
+        "tentative": false,
+        "needs_human": false,
+        "priority": "normal",
+        "follow_up": "move to S1 if it frees up",
+        "reason": "Asked for 9-11 AM but both AC technicians on that slot are booked; kept the booked S2 slot and noted the preference."
+      },
+      "handoff": {
+        "required": false
+      },
+      "visit_status": "confirmed",
+      "transcript": [
+        {
+          "speaker": "system",
+          "text": "Dialling customer, attempt 1."
+        },
+        {
+          "speaker": "agent",
+          "text": "नमस्ते Kiran Gowda जी, मैं HomeFix Appliance Care से बोल रही हूँ। कल 11 AM-1 PM आपके AC की रिपेयर विज़िट है। कल की विज़िट कन्फ़र्म करने के लिए 1 दबाएँ, कैंसल करने के लिए 2, और समय बदलने के लिए 3 दबाएँ।"
+        },
+        {
+          "speaker": "customer",
+          "text": "3"
+        },
+        {
+          "speaker": "agent",
+          "text": "ज़रूर, हम नया समय तय करते हैं। तीन छोटे सवाल पूछूँगी।"
+        },
+        {
+          "speaker": "agent",
+          "text": "AC में क्या दिक्कत आ रही है?"
+        },
+        {
+          "speaker": "customer",
+          "text": "AC theek se cooling nahi kar raha"
+        },
+        {
+          "speaker": "agent",
+          "text": "आपके पते के पास कोई लैंडमार्क बताइए, ताकि टेक्नीशियन आसानी से पहुँच सके।"
+        },
+        {
+          "speaker": "customer",
+          "text": "Sai Baba mandir ke saamne, 2nd cross"
+        },
+        {
+          "speaker": "agent",
+          "text": "कल कौन सा समय ठीक रहेगा: सुबह 9-11, 11-1, दोपहर 2-4 या शाम 4-6?"
+        },
+        {
+          "speaker": "customer",
+          "text": "Subah 9 baje aa jao"
+        },
+        {
+          "speaker": "agent",
+          "text": "माफ़ कीजिए, कल 9-11 AM का समय पूरा भर चुका है। आपका 11 AM-1 PM वाला स्लॉट रखा है, और 9-11 AM खाली होने पर हम बताएँगे।"
+        },
+        {
+          "speaker": "agent",
+          "text": "धन्यवाद, बस इतना ही। आपका दिन शुभ हो।"
+        },
+        {
+          "speaker": "system",
+          "text": "Decision: keep - Asked for 9-11 AM but both AC technicians on that slot are booked; kept the booked S2 slot and noted the preference."
+        }
+      ],
+      "dial_attempts": 1
+    },
+    {
+      "visit_id": "V06",
+      "customer_name": "Lakshmi Iyer",
+      "call_outcome": "confirmed",
+      "extracted": {
+        "language": "en",
+        "appliance": "AC",
+        "problem": "burning smell from AC",
+        "landmark": null,
+        "preferred_slot": "unclear",
+        "slot_certainty": "none",
+        "available_tomorrow": true,
+        "urgent": true,
+        "urgent_reason": "burning smell",
+        "customer_question": null,
+        "opt_out": false
+      },
+      "faq": null,
+      "decision": {
+        "action": "keep",
+        "tentative": false,
+        "needs_human": true,
+        "priority": "urgent",
+        "follow_up": "priority dispatch",
+        "reason": "Safety risk reported (burning smell); safety advice given from FAQ, escalated to human for priority dispatch, slot kept."
+      },
+      "handoff": {
+        "required": true,
+        "reason": "Safety risk reported (burning smell); safety advice given from FAQ, escalated to human for priority dispatch, slot kept.",
+        "priority": "urgent",
+        "follow_up": "priority dispatch",
+        "requested_at": "2026-12-29T06:31:10.865233+00:00",
+        "human_response": {
+          "by": "simulated-human-queue",
+          "action": "priority dispatch: first job of the day, team lead calls customer within 15 minutes"
+        }
+      },
+      "visit_status": "confirmed",
+      "transcript": [
+        {
+          "speaker": "system",
+          "text": "Dialling customer, attempt 1."
+        },
+        {
+          "speaker": "agent",
+          "text": "Hello Lakshmi Iyer, this is HomeFix Appliance Care calling about your AC repair visit tomorrow, 9-11 AM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "speaker": "customer",
+          "text": "1"
+        },
+        {
+          "speaker": "agent",
+          "text": "Thank you, your visit tomorrow is confirmed. I have three quick questions so the technician comes prepared."
+        },
+        {
+          "speaker": "agent",
+          "text": "What problem are you facing with the AC?"
+        },
+        {
+          "speaker": "customer",
+          "text": "There is a burning smell coming from the AC since this morning"
+        },
+        {
+          "speaker": "agent",
+          "text": "That sounds like a safety risk. Switch the appliance off at the wall or main switch and unplug it if safe, keep children away, and do not use it until a technician checks it; call fire services if there is fire or heavy smoke. I'm connecting this to our team right now so a technician can be sent on priority."
+        },
+        {
+          "speaker": "agent",
+          "text": "Thank you, that's all. Have a good day."
+        },
+        {
+          "speaker": "system",
+          "text": "Decision: keep - Safety risk reported (burning smell); safety advice given from FAQ, escalated to human for priority dispatch, slot kept."
+        },
+        {
+          "speaker": "system",
+          "text": "Handed to human (urgent): {'by': 'simulated-human-queue', 'action': 'priority dispatch: first job of the day, team lead calls customer within 15 minutes'}"
+        }
+      ],
+      "dial_attempts": 1
+    },
+    {
+      "visit_id": "V07",
+      "customer_name": "Arjun Mehta",
+      "call_outcome": "confirmed",
+      "extracted": {
+        "language": "en",
+        "appliance": "washing_machine",
+        "problem": "loud noise when spinning",
+        "landmark": "Behind the BDA complex, HSR Layout",
+        "preferred_slot": "morning",
+        "slot_certainty": "firm",
+        "available_tomorrow": true,
+        "urgent": false,
+        "urgent_reason": null,
+        "customer_question": "How much will the repair cost?",
+        "opt_out": false
+      },
+      "faq": {
+        "question": "How much will the repair cost?",
+        "found": false,
+        "answer": "I don't have that information; a team member will call you back.",
+        "source_ids": [],
+        "retrieved": [
+          "F07",
+          "F09",
+          "F06"
+        ]
+      },
+      "decision": {
+        "action": "keep",
+        "tentative": false,
+        "needs_human": true,
+        "priority": "normal",
+        "reason": "Confirmed; problem, landmark and time collected; booked slot S1 kept. Question \"How much will the repair cost?\" is not in the FAQ/price list: passed to a human."
+      },
+      "handoff": {
+        "required": true,
+        "reason": "Confirmed; problem, landmark and time collected; booked slot S1 kept. Question \"How much will the repair cost?\" is not in the FAQ/price list: passed to a human.",
+        "priority": "normal",
+        "follow_up": null,
+        "requested_at": "2026-12-29T06:31:23.272615+00:00",
+        "human_response": {
+          "by": "simulated-human-queue",
+          "action": "queued for human follow-up (callback)"
+        }
+      },
+      "visit_status": "confirmed",
+      "transcript": [
+        {
+          "speaker": "system",
+          "text": "Dialling customer, attempt 1."
+        },
+        {
+          "speaker": "agent",
+          "text": "Hello Arjun Mehta, this is HomeFix Appliance Care calling about your washing machine repair visit tomorrow, 9-11 AM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "speaker": "customer",
+          "text": "1"
+        },
+        {
+          "speaker": "agent",
+          "text": "Thank you, your visit tomorrow is confirmed. I have three quick questions so the technician comes prepared."
+        },
+        {
+          "speaker": "agent",
+          "text": "What problem are you facing with the washing machine?"
+        },
+        {
+          "speaker": "customer",
+          "text": "The washing machine makes a loud noise when spinning. How much will the repair cost?"
+        },
+        {
+          "speaker": "agent",
+          "text": "What is a landmark near your address, so the technician can find you easily?"
+        },
+        {
+          "speaker": "customer",
+          "text": "Behind the BDA complex, HSR Layout"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which time suits you tomorrow: 9-11 AM, 11 AM-1 PM, 2-4 PM or 4-6 PM?"
+        },
+        {
+          "speaker": "customer",
+          "text": "Morning is fine"
+        },
+        {
+          "speaker": "agent",
+          "text": "I don't have that information; a team member will call you back."
+        },
+        {
+          "speaker": "system",
+          "text": "RAG: retrieved ['F07', 'F09', 'F06'], found=False -> will hand to a human"
+        },
+        {
+          "speaker": "agent",
+          "text": "Great, your 9-11 AM slot stays as booked."
+        },
+        {
+          "speaker": "agent",
+          "text": "Thank you, that's all. Have a good day."
+        },
+        {
+          "speaker": "system",
+          "text": "Decision: keep - Confirmed; problem, landmark and time collected; booked slot S1 kept. Question \"How much will the repair cost?\" is not in the FAQ/price list: passed to a human."
+        },
+        {
+          "speaker": "system",
+          "text": "Handed to human (normal): {'by': 'simulated-human-queue', 'action': 'queued for human follow-up (callback)'}"
+        }
+      ],
+      "dial_attempts": 1
+    },
+    {
+      "visit_id": "V08",
+      "customer_name": "Deepa Rao",
+      "call_outcome": "opt_out",
+      "extracted": null,
+      "faq": null,
+      "decision": {
+        "action": "hold",
+        "tentative": true,
+        "needs_human": true,
+        "priority": "normal",
+        "follow_up": "SMS/WhatsApp only, never call",
+        "reason": "Asked not to be called again: opt-out saved; visit not cancelled, slot held, human to confirm by SMS only."
+      },
+      "handoff": {
+        "required": true,
+        "reason": "Asked not to be called again: opt-out saved; visit not cancelled, slot held, human to confirm by SMS only.",
+        "priority": "normal",
+        "follow_up": "SMS/WhatsApp only, never call",
+        "requested_at": "2026-12-29T06:31:29.868619+00:00",
+        "human_response": {
+          "by": "simulated-human-queue",
+          "action": "queued for human follow-up (SMS/WhatsApp only, never call)"
+        }
+      },
+      "visit_status": "needs_human",
+      "transcript": [
+        {
+          "speaker": "system",
+          "text": "Dialling customer, attempt 1."
+        },
+        {
+          "speaker": "agent",
+          "text": "Hello Deepa Rao, this is HomeFix Appliance Care calling about your AC repair visit tomorrow, 4-6 PM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "speaker": "customer",
+          "text": "Do not call me again"
+        },
+        {
+          "speaker": "agent",
+          "text": "Understood. We have removed your number from our call list and will not call you again. Goodbye."
+        },
+        {
+          "speaker": "system",
+          "text": "Opt-out saved: customers.do_not_call = true."
+        },
+        {
+          "speaker": "system",
+          "text": "Decision: hold - Asked not to be called again: opt-out saved; visit not cancelled, slot held, human to confirm by SMS only."
+        },
+        {
+          "speaker": "system",
+          "text": "Handed to human (normal): {'by': 'simulated-human-queue', 'action': 'queued for human follow-up (SMS/WhatsApp only, never call)'}"
+        }
+      ],
+      "dial_attempts": 1
+    },
+    {
+      "visit_id": "V09",
+      "customer_name": "Vikram Singh",
+      "call_outcome": "cancelled",
+      "extracted": null,
+      "faq": null,
+      "decision": {
+        "action": "release",
+        "tentative": false,
+        "needs_human": false,
+        "priority": "normal",
+        "reason": "Customer pressed 2 to cancel; slot freed for the waiting list."
+      },
+      "handoff": {
+        "required": false
+      },
+      "visit_status": "cancelled",
+      "transcript": [
+        {
+          "speaker": "system",
+          "text": "Dialling customer, attempt 1."
+        },
+        {
+          "speaker": "agent",
+          "text": "Hello Vikram Singh, this is HomeFix Appliance Care calling about your washing machine repair visit tomorrow, 4-6 PM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "speaker": "customer",
+          "text": "2"
+        },
+        {
+          "speaker": "agent",
+          "text": "Your visit tomorrow is cancelled. You can book again any time. Thank you."
+        },
+        {
+          "speaker": "system",
+          "text": "Decision: release - Customer pressed 2 to cancel; slot freed for the waiting list."
+        }
+      ],
+      "dial_attempts": 1
+    },
+    {
+      "visit_id": "V10",
+      "customer_name": "Sunita Devi",
+      "call_outcome": "confirmed",
+      "extracted": {
+        "language": "hi",
+        "appliance": "AC",
+        "problem": "water leaking from AC",
+        "landmark": "हनुमान मंदिर के पास, गली नंबर 3",
+        "preferred_slot": "S1",
+        "slot_certainty": "firm",
+        "available_tomorrow": true,
+        "urgent": false,
+        "urgent_reason": null,
+        "customer_question": null,
+        "opt_out": false
+      },
+      "faq": null,
+      "decision": {
+        "action": "keep",
+        "tentative": false,
+        "needs_human": false,
+        "priority": "normal",
+        "reason": "Confirmed; problem, landmark and time collected; booked slot S1 kept."
+      },
+      "handoff": {
+        "required": false
+      },
+      "visit_status": "confirmed",
+      "transcript": [
+        {
+          "speaker": "system",
+          "text": "Dialling customer, attempt 1."
+        },
+        {
+          "speaker": "agent",
+          "text": "नमस्ते Sunita Devi जी, मैं HomeFix Appliance Care से बोल रही हूँ। कल 9-11 AM आपके AC की रिपेयर विज़िट है। कल की विज़िट कन्फ़र्म करने के लिए 1 दबाएँ, कैंसल करने के लिए 2, और समय बदलने के लिए 3 दबाएँ।"
+        },
+        {
+          "speaker": "customer",
+          "text": "1"
+        },
+        {
+          "speaker": "agent",
+          "text": "धन्यवाद, कल की विज़िट कन्फ़र्म है। तीन छोटे सवाल पूछूँगी ताकि टेक्नीशियन तैयारी से आए।"
+        },
+        {
+          "speaker": "agent",
+          "text": "AC में क्या दिक्कत आ रही है?"
+        },
+        {
+          "speaker": "customer",
+          "text": "एसी से पानी टपक रहा है"
+        },
+        {
+          "speaker": "agent",
+          "text": "आपके पते के पास कोई लैंडमार्क बताइए, ताकि टेक्नीशियन आसानी से पहुँच सके।"
+        },
+        {
+          "speaker": "customer",
+          "text": "हनुमान मंदिर के पास, गली नंबर 3"
+        },
+        {
+          "speaker": "agent",
+          "text": "कल कौन सा समय ठीक रहेगा: सुबह 9-11, 11-1, दोपहर 2-4 या शाम 4-6?"
+        },
+        {
+          "speaker": "customer",
+          "text": "सुबह 9 से 11 ठीक है"
+        },
+        {
+          "speaker": "agent",
+          "text": "ठीक है, आपका 9-11 AM वाला स्लॉट वैसे ही रहेगा।"
+        },
+        {
+          "speaker": "agent",
+          "text": "धन्यवाद, बस इतना ही। आपका दिन शुभ हो।"
+        },
+        {
+          "speaker": "system",
+          "text": "Decision: keep - Confirmed; problem, landmark and time collected; booked slot S1 kept."
+        }
+      ],
+      "dial_attempts": 1
+    }
+  ],
+  "schedule": [
+    {
+      "technician_id": "T1",
+      "slot_id": "S1",
+      "visit_id": "V06",
+      "waitlist_id": null,
+      "status": "urgent",
+      "needs_human": true,
+      "reason": "Safety risk reported (burning smell); safety advice given from FAQ, escalated to human for priority dispatch, slot kept."
+    },
+    {
+      "technician_id": "T1",
+      "slot_id": "S2",
+      "visit_id": "V01",
+      "waitlist_id": null,
+      "status": "tentative",
+      "needs_human": true,
+      "reason": "Customer pressed invalid key '7' 2 times; intent unknown, slot held, human to call back."
+    },
+    {
+      "technician_id": "T1",
+      "slot_id": "S3",
+      "visit_id": "V02",
+      "waitlist_id": null,
+      "status": "tentative",
+      "needs_human": true,
+      "reason": "No answer after 2 attempts; slot S3 held as unconfirmed, human to follow up by SMS before the evening cut-off."
+    },
+    {
+      "technician_id": "T1",
+      "slot_id": "S4",
+      "visit_id": "V08",
+      "waitlist_id": null,
+      "status": "tentative",
+      "needs_human": true,
+      "reason": "Asked not to be called again: opt-out saved; visit not cancelled, slot held, human to confirm by SMS only."
+    },
+    {
+      "technician_id": "T2",
+      "slot_id": "S1",
+      "visit_id": "V07",
+      "waitlist_id": null,
+      "status": "confirmed",
+      "needs_human": true,
+      "reason": "Confirmed; problem, landmark and time collected; booked slot S1 kept. Question \"How much will the repair cost?\" is not in the FAQ/price list: passed to a human."
+    },
+    {
+      "technician_id": "T2",
+      "slot_id": "S2",
+      "visit_id": null,
+      "waitlist_id": "W2",
+      "status": "waitlist_offer",
+      "needs_human": false,
+      "reason": "Filled S2 11 AM-1 PM with Suresh (freed by V04) with waiting-list W2 Meena Pillai: refrigerator, prefers 'morning', earliest in line with a matching technician; to be confirmed by call."
+    },
+    {
+      "technician_id": "T2",
+      "slot_id": "S3",
+      "visit_id": "V04",
+      "waitlist_id": null,
+      "status": "tentative",
+      "needs_human": true,
+      "reason": "Vague time (\"Come sometime after lunch, maybe\"), still unsure after one clarifying question; tentatively moved to the afternoon (2-6 PM), human to confirm the exact slot. Assigned S3 2-4 PM with Suresh."
+    },
+    {
+      "technician_id": "T2",
+      "slot_id": "S4",
+      "visit_id": null,
+      "waitlist_id": "W3",
+      "status": "waitlist_offer",
+      "needs_human": false,
+      "reason": "Filled S4 4-6 PM with Suresh (freed by V09) with waiting-list W3 Farhan Ali: microwave, prefers 'afternoon', earliest in line with a matching technician; to be confirmed by call."
+    },
+    {
+      "technician_id": "T3",
+      "slot_id": "S1",
+      "visit_id": "V10",
+      "waitlist_id": null,
+      "status": "confirmed",
+      "needs_human": false,
+      "reason": "Confirmed; problem, landmark and time collected; booked slot S1 kept."
+    },
+    {
+      "technician_id": "T3",
+      "slot_id": "S2",
+      "visit_id": "V05",
+      "waitlist_id": null,
+      "status": "confirmed",
+      "needs_human": false,
+      "reason": "Asked for 9-11 AM but both AC technicians on that slot are booked; kept the booked S2 slot and noted the preference."
+    }
+  ],
+  "decisions": [
+    {
+      "subject_id": "V03",
+      "subject_type": "visit",
+      "action": "release",
+      "slot": "S3",
+      "technician": "Suresh",
+      "needs_human": false,
+      "reason": "Confirmed, then said they will not be home; slot released to avoid a wasted trip, customer to be rebooked for another day."
+    },
+    {
+      "subject_id": "V09",
+      "subject_type": "visit",
+      "action": "release",
+      "slot": "S4",
+      "technician": "Suresh",
+      "needs_human": false,
+      "reason": "Customer pressed 2 to cancel; slot freed for the waiting list."
+    },
+    {
+      "subject_id": "V04",
+      "subject_type": "visit",
+      "action": "move",
+      "slot": "S3",
+      "technician": "Suresh",
+      "needs_human": true,
+      "reason": "Vague time (\"Come sometime after lunch, maybe\"), still unsure after one clarifying question; tentatively moved to the afternoon (2-6 PM), human to confirm the exact slot. Assigned S3 2-4 PM with Suresh."
+    },
+    {
+      "subject_id": "V01",
+      "subject_type": "visit",
+      "action": "hold",
+      "slot": "S2",
+      "technician": "Ramesh",
+      "needs_human": true,
+      "reason": "Customer pressed invalid key '7' 2 times; intent unknown, slot held, human to call back."
+    },
+    {
+      "subject_id": "V02",
+      "subject_type": "visit",
+      "action": "hold",
+      "slot": "S3",
+      "technician": "Ramesh",
+      "needs_human": true,
+      "reason": "No answer after 2 attempts; slot S3 held as unconfirmed, human to follow up by SMS before the evening cut-off."
+    },
+    {
+      "subject_id": "V05",
+      "subject_type": "visit",
+      "action": "keep",
+      "slot": "S2",
+      "technician": "Imran",
+      "needs_human": false,
+      "reason": "Asked for 9-11 AM but both AC technicians on that slot are booked; kept the booked S2 slot and noted the preference."
+    },
+    {
+      "subject_id": "V06",
+      "subject_type": "visit",
+      "action": "keep",
+      "slot": "S1",
+      "technician": "Ramesh",
+      "needs_human": true,
+      "reason": "Safety risk reported (burning smell); safety advice given from FAQ, escalated to human for priority dispatch, slot kept."
+    },
+    {
+      "subject_id": "V07",
+      "subject_type": "visit",
+      "action": "keep",
+      "slot": "S1",
+      "technician": "Suresh",
+      "needs_human": true,
+      "reason": "Confirmed; problem, landmark and time collected; booked slot S1 kept. Question \"How much will the repair cost?\" is not in the FAQ/price list: passed to a human."
+    },
+    {
+      "subject_id": "V08",
+      "subject_type": "visit",
+      "action": "hold",
+      "slot": "S4",
+      "technician": "Ramesh",
+      "needs_human": true,
+      "reason": "Asked not to be called again: opt-out saved; visit not cancelled, slot held, human to confirm by SMS only."
+    },
+    {
+      "subject_id": "V10",
+      "subject_type": "visit",
+      "action": "keep",
+      "slot": "S1",
+      "technician": "Imran",
+      "needs_human": false,
+      "reason": "Confirmed; problem, landmark and time collected; booked slot S1 kept."
+    },
+    {
+      "subject_id": "W1",
+      "subject_type": "waitlist",
+      "action": "stay_waiting",
+      "slot": null,
+      "technician": null,
+      "needs_human": false,
+      "reason": "Rahul Jain (AC) stays on the waiting list: free slot(s) S2/Suresh, S4/Suresh have no AC technician in the 'any' window."
+    },
+    {
+      "subject_id": "W2",
+      "subject_type": "waitlist",
+      "action": "fill",
+      "slot": "S2",
+      "technician": "Suresh",
+      "needs_human": false,
+      "reason": "Filled S2 11 AM-1 PM with Suresh (freed by V04) with waiting-list W2 Meena Pillai: refrigerator, prefers 'morning', earliest in line with a matching technician; to be confirmed by call."
+    },
+    {
+      "subject_id": "W3",
+      "subject_type": "waitlist",
+      "action": "fill",
+      "slot": "S4",
+      "technician": "Suresh",
+      "needs_human": false,
+      "reason": "Filled S4 4-6 PM with Suresh (freed by V09) with waiting-list W3 Farhan Ali: microwave, prefers 'afternoon', earliest in line with a matching technician; to be confirmed by call."
+    },
+    {
+      "subject_id": "W4",
+      "subject_type": "waitlist",
+      "action": "stay_waiting",
+      "slot": null,
+      "technician": null,
+      "needs_human": false,
+      "reason": "Neha Kulkarni (washing machine) stays on the waiting list: no free slots left."
+    }
+  ],
+  "handoffs": [
+    {
+      "request": {
+        "visit_id": "V01",
+        "customer": "Ravi Kumar",
+        "call_outcome": "wrong_key",
+        "priority": "normal",
+        "reason": "Customer pressed invalid key '7' 2 times; intent unknown, slot held, human to call back.",
+        "follow_up": "manual call",
+        "last_customer_words": "7"
+      },
+      "response": {
+        "by": "simulated-human-queue",
+        "action": "queued for human follow-up (manual call)"
+      }
+    },
+    {
+      "request": {
+        "visit_id": "V02",
+        "customer": "Anita Sharma",
+        "call_outcome": "no_answer",
+        "priority": "normal",
+        "reason": "No answer after 2 attempts; slot S3 held as unconfirmed, human to follow up by SMS before the evening cut-off.",
+        "follow_up": "SMS + one manual call",
+        "last_customer_words": null
+      },
+      "response": {
+        "by": "simulated-human-queue",
+        "action": "queued for human follow-up (SMS + one manual call)"
+      }
+    },
+    {
+      "request": {
+        "visit_id": "V04",
+        "customer": "Priya Nair",
+        "call_outcome": "reschedule",
+        "priority": "normal",
+        "reason": "Vague time (\"Come sometime after lunch, maybe\"), still unsure after one clarifying question; tentatively moved to the afternoon (2-6 PM), human to confirm the exact slot.",
+        "follow_up": null,
+        "last_customer_words": "I am not sure yet, maybe"
+      },
+      "response": {
+        "by": "simulated-human-queue",
+        "action": "queued for human follow-up (callback)"
+      }
+    },
+    {
+      "request": {
+        "visit_id": "V06",
+        "customer": "Lakshmi Iyer",
+        "call_outcome": "confirmed",
+        "priority": "urgent",
+        "reason": "Safety risk reported (burning smell); safety advice given from FAQ, escalated to human for priority dispatch, slot kept.",
+        "follow_up": "priority dispatch",
+        "last_customer_words": "There is a burning smell coming from the AC since this morning"
+      },
+      "response": {
+        "by": "simulated-human-queue",
+        "action": "priority dispatch: first job of the day, team lead calls customer within 15 minutes"
+      }
+    },
+    {
+      "request": {
+        "visit_id": "V07",
+        "customer": "Arjun Mehta",
+        "call_outcome": "confirmed",
+        "priority": "normal",
+        "reason": "Confirmed; problem, landmark and time collected; booked slot S1 kept. Question \"How much will the repair cost?\" is not in the FAQ/price list: passed to a human.",
+        "follow_up": null,
+        "last_customer_words": "Morning is fine"
+      },
+      "response": {
+        "by": "simulated-human-queue",
+        "action": "queued for human follow-up (callback)"
+      }
+    },
+    {
+      "request": {
+        "visit_id": "V08",
+        "customer": "Deepa Rao",
+        "call_outcome": "opt_out",
+        "priority": "normal",
+        "reason": "Asked not to be called again: opt-out saved; visit not cancelled, slot held, human to confirm by SMS only.",
+        "follow_up": "SMS/WhatsApp only, never call",
+        "last_customer_words": "Do not call me again"
+      },
+      "response": {
+        "by": "simulated-human-queue",
+        "action": "queued for human follow-up (SMS/WhatsApp only, never call)"
+      }
+    }
+  ],
+  "llm_stats": {
+    "extract_details:llm": 11,
+    "faq_answer:llm": 2,
+    "menu_intent:llm": 1
+  },
+  "llm_failures": [],
+  "call_responses": [
+    {
+      "id": 1,
+      "run_id": "run-20261229-120053-groq",
+      "visit_id": "V01",
+      "customer_id": "C01",
+      "attempt": 1,
+      "input_type": "dtmf",
+      "raw_input": "7",
+      "outcome": "wrong_key",
+      "created_at": "2026-12-29 06:30:53.699168+00:00"
+    },
+    {
+      "id": 2,
+      "run_id": "run-20261229-120053-groq",
+      "visit_id": "V01",
+      "customer_id": "C01",
+      "attempt": 2,
+      "input_type": "dtmf",
+      "raw_input": "7",
+      "outcome": "wrong_key",
+      "created_at": "2026-12-29 06:30:53.701871+00:00"
+    },
+    {
+      "id": 3,
+      "run_id": "run-20261229-120053-groq",
+      "visit_id": "V02",
+      "customer_id": "C02",
+      "attempt": 1,
+      "input_type": "none",
+      "raw_input": null,
+      "outcome": "no_answer",
+      "created_at": "2026-12-29 06:30:53.715961+00:00"
+    },
+    {
+      "id": 4,
+      "run_id": "run-20261229-120053-groq",
+      "visit_id": "V02",
+      "customer_id": "C02",
+      "attempt": 2,
+      "input_type": "none",
+      "raw_input": null,
+      "outcome": "no_answer",
+      "created_at": "2026-12-29 06:30:53.717956+00:00"
+    },
+    {
+      "id": 5,
+      "run_id": "run-20261229-120053-groq",
+      "visit_id": "V03",
+      "customer_id": "C03",
+      "attempt": 1,
+      "input_type": "dtmf",
+      "raw_input": "1",
+      "outcome": "confirmed",
+      "created_at": "2026-12-29 06:30:53.728866+00:00"
+    },
+    {
+      "id": 6,
+      "run_id": "run-20261229-120053-groq",
+      "visit_id": "V04",
+      "customer_id": "C04",
+      "attempt": 1,
+      "input_type": "dtmf",
+      "raw_input": "3",
+      "outcome": "reschedule",
+      "created_at": "2026-12-29 06:30:56.655090+00:00"
+    },
+    {
+      "id": 7,
+      "run_id": "run-20261229-120053-groq",
+      "visit_id": "V05",
+      "customer_id": "C05",
+      "attempt": 1,
+      "input_type": "dtmf",
+      "raw_input": "3",
+      "outcome": "reschedule",
+      "created_at": "2026-12-29 06:31:02.555382+00:00"
+    },
+    {
+      "id": 8,
+      "run_id": "run-20261229-120053-groq",
+      "visit_id": "V06",
+      "customer_id": "C06",
+      "attempt": 1,
+      "input_type": "dtmf",
+      "raw_input": "1",
+      "outcome": "confirmed",
+      "created_at": "2026-12-29 06:31:07.132953+00:00"
+    },
+    {
+      "id": 9,
+      "run_id": "run-20261229-120053-groq",
+      "visit_id": "V07",
+      "customer_id": "C07",
+      "attempt": 1,
+      "input_type": "dtmf",
+      "raw_input": "1",
+      "outcome": "confirmed",
+      "created_at": "2026-12-29 06:31:10.875206+00:00"
+    },
+    {
+      "id": 10,
+      "run_id": "run-20261229-120053-groq",
+      "visit_id": "V08",
+      "customer_id": "C08",
+      "attempt": 1,
+      "input_type": "speech",
+      "raw_input": "Do not call me again",
+      "outcome": "opt_out",
+      "created_at": "2026-12-29 06:31:29.863668+00:00"
+    },
+    {
+      "id": 11,
+      "run_id": "run-20261229-120053-groq",
+      "visit_id": "V09",
+      "customer_id": "C09",
+      "attempt": 1,
+      "input_type": "dtmf",
+      "raw_input": "2",
+      "outcome": "cancelled",
+      "created_at": "2026-12-29 06:31:29.876708+00:00"
+    },
+    {
+      "id": 12,
+      "run_id": "run-20261229-120053-groq",
+      "visit_id": "V10",
+      "customer_id": "C10",
+      "attempt": 1,
+      "input_type": "dtmf",
+      "raw_input": "1",
+      "outcome": "confirmed",
+      "created_at": "2026-12-29 06:31:29.885944+00:00"
+    }
+  ],
+  "recheck_V08": [
+    {
+      "visit_id": "V08",
+      "customer_name": "Deepa Rao",
+      "call_outcome": "skipped_opt_out",
+      "extracted": null,
+      "faq": null,
+      "decision": {
+        "action": "hold",
+        "tentative": true,
+        "needs_human": false,
+        "priority": "normal",
+        "follow_up": "SMS/WhatsApp only, never call",
+        "reason": "On the do-not-call list, so no call was placed; slot stays held, confirmation goes by SMS only."
+      },
+      "handoff": {
+        "required": false
+      },
+      "visit_status": "unconfirmed",
+      "transcript": [
+        {
+          "speaker": "system",
+          "text": "Customer is on the do-not-call list (opted out earlier). Call NOT placed."
+        },
+        {
+          "speaker": "system",
+          "text": "Decision: hold - On the do-not-call list, so no call was placed; slot stays held, confirmation goes by SMS only."
+        }
+      ],
+      "dial_attempts": 0
+    }
+  ]
+}

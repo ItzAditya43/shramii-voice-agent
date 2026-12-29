@@ -1,0 +1,42 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	next_visit(next_visit)
+	precheck(precheck)
+	calling_agent(calling_agent)
+	detail_agent(detail_agent)
+	faq_agent(faq_agent)
+	clarify(clarify)
+	decision_agent(decision_agent)
+	human_handoff(human_handoff)
+	record_outcome(record_outcome)
+	build_schedule(build_schedule)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> next_visit;
+	calling_agent -.-> decision_agent;
+	calling_agent -.-> detail_agent;
+	clarify -.-> decision_agent;
+	clarify -.-> faq_agent;
+	decision_agent -.-> human_handoff;
+	decision_agent -.-> record_outcome;
+	detail_agent -.-> clarify;
+	detail_agent -.-> decision_agent;
+	detail_agent -.-> faq_agent;
+	faq_agent -.-> clarify;
+	faq_agent -.-> decision_agent;
+	human_handoff --> record_outcome;
+	next_visit -.-> __end__;
+	next_visit -.-> build_schedule;
+	next_visit -.-> precheck;
+	precheck -.-> calling_agent;
+	precheck -.-> decision_agent;
+	record_outcome --> next_visit;
+	build_schedule --> __end__;
+	calling_agent -.-> calling_agent;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

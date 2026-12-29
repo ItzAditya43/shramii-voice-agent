@@ -1,0 +1,45 @@
+// Agent flow (LangGraph). Render: dot -Tpng flow_diagram.dot -o flow_diagram.png
+digraph G {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=12, nodesep=0.45, ranksep=0.45, label="Shramii voice agent: LangGraph flow (one run = one calling session)", labelloc=t];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, fillcolor="#eef2ff", color="#4a5fc1"];
+  edge  [fontname="Helvetica", fontsize=9, color="#555555"];
+
+  start [label="START", shape=oval, fillcolor="#ffffff"];
+  end   [label="END", shape=oval, fillcolor="#ffffff"];
+
+  subgraph cluster_call { label="1. Calling agent"; style="rounded,dashed"; color="#4a5fc1";
+    next_visit [label="next_visit\n(pop queue, load visit from Postgres)"];
+    precheck   [label="precheck\n(do_not_call?)"];
+    calling    [label="calling_agent\n\"Press 1 confirm, 2 cancel, 3 reschedule\"\nsaves every attempt to call_responses"];
+  }
+  subgraph cluster_detail { label="2. Detail agent"; style="rounded,dashed"; color="#2e8b57";
+    detail  [label="detail_agent\nproblem, landmark, slot\nLLM structured output -> VisitDetails JSON", fillcolor="#eafaf1", color="#2e8b57"];
+    faq     [label="faq_agent (RAG)\nBM25 over FAQ + price list\nnot found -> say so + human", fillcolor="#eafaf1", color="#2e8b57"];
+    clarify [label="clarify\none follow-up question\nfor a vague time", fillcolor="#eafaf1", color="#2e8b57"];
+  }
+  subgraph cluster_decide { label="3. Decision agent"; style="rounded,dashed"; color="#b5651d";
+    decide  [label="decision_agent\nkeep / move / release / hold\n+ one-line reason", fillcolor="#fff4e6", color="#b5651d"];
+    human   [label="human_handoff\nLangGraph interrupt()\nresume = human decision", fillcolor="#ffe0e0", color="#c0392b"];
+    build   [label="build_schedule\nfill freed slots from waiting list\nwrite schedule (UNIQUE tech+slot)", fillcolor="#fff4e6", color="#b5651d"];
+  }
+  record [label="record_outcome\nvisit status -> Postgres\ntranscript + JSON + decision -> MongoDB", fillcolor="#f5f5f5", color="#777777"];
+
+  start -> next_visit;
+  next_visit -> precheck   [label="visit left"];
+  next_visit -> build      [label="queue empty"];
+  precheck -> calling      [label="ok to call"];
+  precheck -> decide       [label="opted out:\nnot dialled"];
+  calling -> calling       [label="no answer: redial (max 2)\nwrong key: replay menu (max 2)"];
+  calling -> detail        [label="1 confirm / 3 reschedule"];
+  calling -> decide        [label="2 cancel, opt-out,\nno answer x2, wrong key x2"];
+  detail -> faq            [label="customer asked\na question"];
+  detail -> clarify        [label="time vague"];
+  detail -> decide         [label="not home / urgent /\ndetails complete"];
+  faq -> clarify; faq -> decide;
+  clarify -> faq; clarify -> decide;
+  decide -> human          [label="unclear / urgent /\nunanswered question", color="#c0392b", fontcolor="#c0392b"];
+  decide -> record         [label="clear case"];
+  human -> record;
+  record -> next_visit     [label="loop"];
+  build -> end;
+}

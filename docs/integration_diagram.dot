@@ -1,0 +1,44 @@
+// Integration with an existing booking platform. Render: dot -Tpng integration_diagram.dot -o integration_diagram.png
+digraph G {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=12, nodesep=0.5, ranksep=0.9, label="How the voice agent plugs into an existing booking platform", labelloc=t];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, fillcolor="#eef2ff", color="#4a5fc1"];
+  edge  [fontname="Helvetica", fontsize=9, color="#555555"];
+
+  subgraph cluster_platform { label="Existing booking platform"; style="rounded,dashed"; color="#777777";
+    bapi  [label="Booking API\n(REST)"];
+    bdb   [label="Booking DB\nbookings, technicians,\nwaiting list", shape=cylinder, fillcolor="#f5f5f5", color="#777777"];
+    tapp  [label="Technician app"];
+    ops   [label="Ops dashboard\n(human agents)", fillcolor="#ffe0e0", color="#c0392b"];
+    bapi -> bdb [dir=both];
+  }
+
+  subgraph cluster_agent { label="Voice agent service (this repo)"; style="rounded,dashed"; color="#4a5fc1";
+    api   [label="Agent API + webhook receiver\n(FastAPI in production)"];
+    queue [label="Job queue\n(call jobs, retries)", shape=box3d, fillcolor="#fff4e6", color="#b5651d"];
+    dlq   [label="Dead-letter queue", shape=box3d, fillcolor="#ffe0e0", color="#c0392b"];
+    work  [label="LangGraph workers\ncalling -> detail -> decision"];
+    outbox[label="Outbox relay\n(events to platform)", fillcolor="#fff4e6", color="#b5651d"];
+    pg    [label="PostgreSQL\ncall_jobs, call_responses,\nschedule, handoffs, outbox", shape=cylinder, fillcolor="#eafaf1", color="#2e8b57"];
+    mongo [label="MongoDB\ntranscripts, extracted JSON,\ndecision logs", shape=cylinder, fillcolor="#eafaf1", color="#2e8b57"];
+    api -> queue [label="enqueue\n(idempotency key)"];
+    queue -> work;
+    queue -> dlq [label="after N failures", color="#c0392b", fontcolor="#c0392b"];
+    work -> pg; work -> mongo; work -> outbox [label="same DB\ntransaction"];
+  }
+
+  tel  [label="Telephony\n(Exotel / Twilio)\nTTS, DTMF, STT"];
+  llm  [label="LLM providers\n(Groq / Gemini)\n+ rule fallback"];
+  ls   [label="LangSmith\n(traces)"];
+  sms  [label="SMS / WhatsApp\ngateway"];
+
+  bapi -> api   [label="1. POST /v1/call-campaigns\n(tomorrow's visits, 17:00)"];
+  work -> tel   [label="2. create call\n(status + gather webhooks)"];
+  tel -> api    [label="3. webhooks: answered, DTMF,\nspeech text, no-answer, completed\n(signed, deduped by event id)"];
+  work -> llm   [label="extract / classify / RAG\n(timeout 30 s, retry, fallback)"];
+  work -> ls    [label="trace every run", style=dashed];
+  outbox -> bapi[label="4. webhooks: booking.confirmed,\n.cancelled, .reschedule_requested,\nslot.freed, schedule.published"];
+  outbox -> ops [label="5. handoff.created\n(urgent first)", color="#c0392b", fontcolor="#c0392b"];
+  ops -> api    [label="6. POST /v1/handoffs/{id}/resolve\n(resumes the paused graph)"];
+  bapi -> tapp  [label="7. tomorrow's route"];
+  outbox -> sms [label="opted-out / no-answer:\nSMS instead of a call"];
+}
