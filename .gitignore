@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.local/
+*.sqlite
+# Brief from the company and private notes for Aditya (not for the public repo)
+*.pdf
+SUBMIT.md
+REVIEW_CHEATSHEET.md

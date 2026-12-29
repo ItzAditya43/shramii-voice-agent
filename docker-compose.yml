@@ -1,0 +1,36 @@
+# Local databases for the Shramii voice-agent take-home.
+# Start: docker compose up -d     Stop: docker compose down   (add -v to wipe data)
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: shramii-postgres
+    environment:
+      POSTGRES_USER: shramii
+      POSTGRES_PASSWORD: shramii
+      POSTGRES_DB: shramii
+    ports:
+      - "127.0.0.1:${PG_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shramii -d shramii"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  mongo:
+    image: mongo:7
+    container_name: shramii-mongo
+    ports:
+      - "127.0.0.1:${MONGO_PORT:-27017}:27017"
+    volumes:
+      - mongodata:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
+  mongodata:
